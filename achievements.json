@@ -1,0 +1,30 @@
+[
+    {
+        "title": "Top Contributor",
+        "description": "Recognized as a top contributor in the open-source community",
+        "date": "2024",
+        "icon": "fas fa-trophy",
+        "color": "gold"
+    },
+    {
+        "title": "Hackathon Winner",
+        "description": "Won first place in the Internal Hackathon 2025",
+        "date": "2025",
+        "icon": "fas fa-medal",
+        "color": "purple"
+    },
+    {
+        "title": "Best Project Award",
+        "description": "Awarded for exceptional performance in web development",
+        "date": "2024",
+        "icon": "fas fa-star",
+        "color": "blue"
+    },
+    {
+        "title": "Community Leader",
+        "description": "Promoted as SAC Coordinator of Social Media Club",
+        "date": "2024",
+        "icon": "fas fa-users",
+        "color": "green"
+    }
+]

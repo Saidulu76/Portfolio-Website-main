@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Cloud Computing Essentials",
+        "issuer": "Infosys",
+        "date": "2024",
+        "link": "#",
+        "icon": "fas fa-cloud"
+    },
+    {
+        "name": "Web Development Bootcamp",
+        "issuer": "Udemy",
+        "date": "2024",
+        "link": "#",
+        "icon": "fas fa-code"
+    },
+    {
+        "name": "Python for Data Science",
+        "issuer": "Coursera",
+        "date": "2023",
+        "link": "#",
+        "icon": "fas fa-chart-bar"
+    },
+    {
+        "name": "JavaScript Mastery",
+        "issuer": "freeCodeCamp",
+        "date": "2023",
+        "link": "#",
+        "icon": "fab fa-js-square"
+    }
+]

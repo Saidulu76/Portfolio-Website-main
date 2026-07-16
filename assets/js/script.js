@@ -303,9 +303,55 @@ function showProjects(projects) {
 
 }
 
+function showCertifications(certifications) {
+    let certsContainer = document.getElementById("certificationsContainer");
+    let certHTML = "";
+    certifications.forEach(cert => {
+        certHTML += `
+        <div class="cert-card" data-aos="fade-up">
+            <div class="cert-icon"><i class="${cert.icon}"></i></div>
+            <h3>${cert.name}</h3>
+            <p class="issuer">${cert.issuer}</p>
+            <p class="date">${cert.date}</p>
+        </div>`;
+    });
+    certsContainer.innerHTML = certHTML;
+}
+
+function showAchievements(achievements) {
+    let achievementsContainer = document.getElementById("achievementsContainer");
+    let achievementHTML = "";
+    achievements.forEach(achievement => {
+        achievementHTML += `
+        <div class="achievement-card ${achievement.color}" data-aos="fade-up">
+            <div class="icon"><i class="${achievement.icon}"></i></div>
+            <h3>${achievement.title}</h3>
+            <p>${achievement.description}</p>
+            <p class="date">${achievement.date}</p>
+        </div>`;
+    });
+    achievementsContainer.innerHTML = achievementHTML;
+}
+
 fetchData().then(data => {
     showSkills(data);
 });
+
+// Load certifications
+fetch("certifications.json")
+    .then(response => response.json())
+    .then(data => {
+        showCertifications(data);
+    })
+    .catch(err => console.log("Error loading certifications:", err));
+
+// Load achievements
+fetch("achievements.json")
+    .then(response => response.json())
+    .then(data => {
+        showAchievements(data);
+    })
+    .catch(err => console.log("Error loading achievements:", err));
 
 fetchData("projects").then(data => {
     showProjects(data);

@@ -1,0 +1,19 @@
+# Robots.txt for Portfolio Website
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /*.json$
+Disallow: *.css$
+Disallow: *.js$
+
+# Specific search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://saidulu76.github.io/Portfolio-Website-main/sitemap.xml

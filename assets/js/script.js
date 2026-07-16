@@ -1,10 +1,77 @@
-$(document).ready(function () {
+// Initialize EmailJS
+emailjs.init("PVyBuO2-nnoVrfBL2");
 
+// Dark Mode Toggle
+function initDarkMode() {
+    const themeToggle = document.querySelector('.theme-toggle');
+    const html = document.documentElement;
+    const body = document.body;
+    
+    // Check for saved theme preference or default to light
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    
+    if (currentTheme === 'dark') {
+        html.classList.add('dark-mode');
+        body.classList.add('dark-mode');
+        if (themeToggle) {
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light';
+        }
+    }
+    
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark-mode');
+            body.classList.toggle('dark-mode');
+            
+            const theme = html.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+            
+            themeToggle.innerHTML = theme === 'dark' 
+                ? '<i class="fas fa-sun"></i> Light'
+                : '<i class="fas fa-moon"></i> Dark';
+        });
+    }
+}
+
+// Initialize AOS (Animate On Scroll)
+function initAOS() {
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 1000,
+            offset: 100,
+            once: false
+        });
+    }
+}
+
+// Loading Screen
+function fadeOutLoader() {
+    const loaderContainer = document.querySelector('.loader-container');
+    if (loaderContainer) {
+        setTimeout(() => {
+            loaderContainer.classList.add('fade-out');
+        }, 1000);
+    }
+}
+
+$(document).ready(function () {
+    
+    // Initialize dark mode
+    initDarkMode();
+    
+    // Initialize AOS
+    initAOS();
+    
+    // Fade out loader
+    fadeOutLoader();
+    
+    // Menu toggle
     $('#menu').click(function () {
         $(this).toggleClass('fa-times');
         $('.navbar').toggleClass('nav-toggle');
     });
 
+    // Scroll events
     $(window).on('scroll load', function () {
         $('#menu').removeClass('fa-times');
         $('.navbar').removeClass('nav-toggle');
@@ -29,42 +96,132 @@ $(document).ready(function () {
         });
     });
 
-    // smooth scrolling
+    // Smooth scrolling
     $('a[href*="#"]').on('click', function (e) {
         e.preventDefault();
-        $('html, body').animate({
-            scrollTop: $($(this).attr('href')).offset().top,
-        }, 500, 'linear')
+        const target = $(this).attr('href');
+        if ($(target).length) {
+            $('html, body').animate({
+                scrollTop: $(target).offset().top - 70,
+            }, 500, 'linear')
+        }
     });
 
-    // <!-- emailjs to mail contact form data -->
-    $("#contact-form").submit(function (event) {
-        emailjs.init("user_TTDmetQLYgWCLzHTDgqxm");
+    // Scroll to top button
+    $('#scroll-top').click(function () {
+        $('html, body').animate({
+            scrollTop: 0
+        }, 500, 'linear');
+    });
 
-        emailjs.sendForm('contact_service', 'template_contact', '#contact-form')
+    // Contact Form with validation
+    $("#contact-form").submit(function (event) {
+        event.preventDefault();
+        
+        const form = this;
+        const name = $(form).find('input[name="name"]').val().trim();
+        const email = $(form).find('input[name="email"]').val().trim();
+        const subject = $(form).find('input[name="subject"]').val().trim();
+        const message = $(form).find('textarea[name="message"]').val().trim();
+        
+        // Validation
+        let isValid = true;
+        
+        if (!name) {
+            isValid = false;
+            $(form).find('input[name="name"]').parent().addClass('error');
+        } else {
+            $(form).find('input[name="name"]').parent().removeClass('error');
+        }
+        
+        if (!email || !isValidEmail(email)) {
+            isValid = false;
+            $(form).find('input[name="email"]').parent().addClass('error');
+        } else {
+            $(form).find('input[name="email"]').parent().removeClass('error');
+        }
+        
+        if (!subject) {
+            isValid = false;
+            $(form).find('input[name="subject"]').parent().addClass('error');
+        } else {
+            $(form).find('input[name="subject"]').parent().removeClass('error');
+        }
+        
+        if (!message) {
+            isValid = false;
+            $(form).find('textarea[name="message"]').parent().addClass('error');
+        } else {
+            $(form).find('textarea[name="message"]').parent().removeClass('error');
+        }
+        
+        if (!isValid) {
+            showMessage('Please fill all fields correctly', 'error');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = $(form).find('.submit-btn');
+        const originalText = submitBtn.text();
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+        
+        // Send email
+        emailjs.sendForm('service_nwt9ztk', 'template_16n78ac', '#contact-form')
             .then(function (response) {
                 console.log('SUCCESS!', response.status, response.text);
-                document.getElementById("contact-form").reset();
-                alert("Form Submitted Successfully");
+                showMessage('Message sent successfully! I will get back to you soon.', 'success');
+                form.reset();
+                
+                // Reset button state
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('loading');
+                    submitBtn.text(originalText);
+                }, 2000);
             }, function (error) {
                 console.log('FAILED...', error);
-                alert("Form Submission Failed! Try Again");
+                showMessage('Failed to send message. Please try again.', 'error');
+                
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+                submitBtn.text(originalText);
             });
-        event.preventDefault();
     });
-    // <!-- emailjs to mail contact form data -->
 
 });
+
+// Utility function to validate email
+function isValidEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+// Show success/error messages
+function showMessage(text, type) {
+    const messageDiv = document.querySelector('.message');
+    if (messageDiv) {
+        messageDiv.textContent = text;
+        messageDiv.className = `message ${type} show`;
+        
+        setTimeout(() => {
+            messageDiv.classList.remove('show');
+        }, 4000);
+    } else {
+        alert(text);
+    }
+}
 
 document.addEventListener('visibilitychange',
     function () {
         if (document.visibilityState === "visible") {
             document.title = "Portfolio | Chittimalla Saidulu";
-            $("#favicon").attr("href", "assets/images/favicon.png");
+            $("#favicon").attr("href", "./assets/images/favicon.png");
         }
         else {
             document.title = "Come Back To Portfolio";
-            $("#favicon").attr("href", "assets/images/favicon.ico");
+            $("#favicon").attr("href", "./assets/images/favicon.ico");
         }
     });
 
@@ -110,7 +267,7 @@ function showProjects(projects) {
     projects.slice(0, 10).filter(project => project.category != "android").forEach(project => {
         projectHTML += `
         <div class="box tilt">
-      <img draggable="false" src="/assets/images/projects/${project.image}.png" alt="project" />
+      <img draggable="false" src="./assets/images/projects/${project.image}.png" alt="project" />
       <div class="content">
         <div class="tag">
         <h3>${project.name}</h3>
@@ -171,26 +328,7 @@ VanillaTilt.init(document.querySelectorAll(".tilt"), {
 // window.onload = fadeOut;
 // pre loader end
 
-// disable developer mode
-document.onkeydown = function (e) {
-    if (e.keyCode == 123) {
-        return false;
-    }
-    if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
-        return false;
-    }
-    if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
-        return false;
-    }
-    if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
-        return false;
-    }
-    if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
-        return false;
-    }
-}
-
-// Start of Tawk.to Live Chat
+// Tawk.to Live Chat
 var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
 (function () {
     var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];

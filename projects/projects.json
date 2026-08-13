@@ -4,6 +4,7 @@
     "desc": "This project implements a voice-based person identification system that enables secure access to applications using biometric speech features.",
     "image": "Speech Recognition",
     "category": "android",
+    "technologies": ["Android", "ML", "Python", "Biometrics"],
     "links": {
       "view": "https://www.linkedin.com/in/chittimalla-saidulu-b63b55308/overlay/1754270420278/single-media-viewer/?profileId=ACoAAE57ATsBh4EDXKEMI3U85AEEiei8QWDrkl8",
       "code": "https://github.com/Saidulu76/speech-recognition"
@@ -14,6 +15,7 @@
     "desc": "Aspiring Computer Science Engineer passionate about web development, problem-solving, and continuous learning, showcasing skills, projects, and achievements through my portfolio.",
     "image": "personal workspace",
     "category": "basicweb",
+    "technologies": ["React", "CSS3", "JavaScript", "Responsive"],
     "links": {
       "view": "https://saidulu76.github.io/web-portfolio/",
       "code": "https://github.com/Saidulu76/web-portfolio"
@@ -24,8 +26,9 @@
     "desc": "Personal Portfolio Website. Don't Need Much Info About It, Just Scroll Down. You're Here Only!",
     "image": "portfolio1",
     "category": "basicweb",
+    "technologies": ["HTML5", "CSS3", "JavaScript", "EmailJS", "AOS"],
     "links": {
-      "view": "#",
+      "view": "../",
       "code": "https://github.com/Saidulu76/Portfolio-Website-main"
     }
   },
@@ -34,6 +37,7 @@
     "desc": "Simple landing page website built using HTML, CSS, JavaScript and some JavaScript Libraries.",
     "image": "AutoMob-Mechanic",
     "category": "basicweb",
+    "technologies": ["HTML5", "CSS3", "JavaScript", "Bootstrap"],
     "links": {
       "view": "https://saidulu76.github.io/automob-mechanic/",
       "code": "https://github.com/Saidulu76/automob-mechanic"

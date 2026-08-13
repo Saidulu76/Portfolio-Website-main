@@ -163,8 +163,8 @@ $(document).ready(function () {
         // Show loading state
         const submitBtn = $(form).find('.submit-btn');
         const originalText = submitBtn.text();
-        submitBtn.disabled = true;
-        submitBtn.classList.add('loading');
+        submitBtn.prop('disabled', true);
+        submitBtn.addClass('loading');
         
         // Send email
         emailjs.sendForm('service_nwt9ztk', 'template_16n78ac', '#contact-form')
@@ -175,8 +175,8 @@ $(document).ready(function () {
                 
                 // Reset button state
                 setTimeout(() => {
-                    submitBtn.disabled = false;
-                    submitBtn.classList.remove('loading');
+                    submitBtn.prop('disabled', false);
+                    submitBtn.removeClass('loading');
                     submitBtn.text(originalText);
                 }, 2000);
             }, function (error) {
@@ -184,8 +184,8 @@ $(document).ready(function () {
                 showMessage('Failed to send message. Please try again.', 'error');
                 
                 // Reset button state
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('loading');
+                submitBtn.prop('disabled', false);
+                submitBtn.removeClass('loading');
                 submitBtn.text(originalText);
             });
     });
@@ -265,6 +265,10 @@ function showProjects(projects) {
     let projectsContainer = document.querySelector("#work .box-container");
     let projectHTML = "";
     projects.slice(0, 10).filter(project => project.category != "android").forEach(project => {
+        let techTags = "";
+        if (project.technologies && Array.isArray(project.technologies)) {
+            techTags = project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join("");
+        }
         projectHTML += `
         <div class="box tilt">
       <img draggable="false" src="./assets/images/projects/${project.image}.png" alt="project" />
@@ -274,6 +278,7 @@ function showProjects(projects) {
         </div>
         <div class="desc">
           <p>${project.desc}</p>
+          ${techTags ? `<div class="tech-tags">${techTags}</div>` : ""}
           <div class="btns">
             <a href="${project.links.view}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
             <a href="${project.links.code}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>

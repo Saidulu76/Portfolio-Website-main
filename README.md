@@ -1,85 +1,73 @@
 # 🌐 Portfolio Website
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-100000?style=for-the-badge\&logo=github\&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-100000?style=for-the-badge&logo=github&logoColor=white)
 
-A modern and responsive **portfolio website** built with **HTML, CSS, and JavaScript**, designed to showcase personal skills, projects, and achievements.
+A modern, responsive portfolio website built with HTML5, CSS3, and JavaScript to showcase my projects, education, certifications, achievements, and contact information.
 
----
+## Highlights
 
-## 🚀 Features
+- Glassmorphism-inspired UI and modern gradients
+- Dark/light mode switcher
+- Responsive layout for mobile, tablet, laptop, and desktop
+- Typed hero text animation and scroll reveal effects
+- Project cards with technology tags, GitHub links, and demo links
+- Contact form with EmailJS integration and validation
+- SEO-friendly metadata and GitHub Pages compatibility
+- Accessibility improvements and performance optimizations
 
-* 🎨 **Clean & Responsive UI** – works seamlessly on desktop and mobile
-* 🧑‍💻 **About, Skills, Projects & Contact** sections
-* ⚡ **Smooth animations & transitions**
-* 📱 **Mobile-first design**
-* 🔗 **Deployable on GitHub Pages / Netlify / Vercel**
-
----
-
-## 📸 Preview
-
-![Portfolio Preview](screenshot.png)
-*(Replace with your actual screenshot)*
-
----
-
-## 🛠️ Tech Stack
-
-* **HTML5** – Structure
-* **CSS3** – Styling & Layout
-* **JavaScript** – Interactivity
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```
-Portfolio-Website/
-│── index.html        # Main HTML file
-│── /css              # Stylesheets
-│── /js               # JavaScript files
-│── /images           # Project images & icons
-│── README.md         # Project documentation
+Portfolio-Website-main/
+├── index.html
+├── 404.html
+├── robots.txt
+├── sitemap.xml
+├── skills.json
+├── certifications.json
+├── achievements.json
+├── assets/
+│   ├── css/
+│   ├── images/
+│   └── js/
+├── projects/
+│   ├── index.html
+│   ├── projects.json
+│   ├── script.js
+│   └── style.css
+├── experience/
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
+└── README.md
 ```
 
----
+## Local Development
 
-## ⚡ Getting Started
+1. Clone the repository.
+2. Open the project in a local web server, or simply open `index.html` in a browser.
+3. For GitHub Pages compatibility, keep all asset paths relative.
 
-1. Clone the repository
+```bash
+python -m http.server 8000
+```
 
-   ```bash
-   git clone https://github.com/Saidulu76/Portfolio-Website.git
-   ```
+Then open:
 
-2. Open `index.html` in your browser
+```text
+http://localhost:8000
+```
 
----
+## GitHub Pages Deployment
 
-## 🌍 Deployment
+This project is configured for GitHub Pages deployment using relative paths and static assets. Push the project to GitHub and enable GitHub Pages in the repository settings.
 
-Easily deploy your portfolio using **GitHub Pages**:
+## Contact
 
-1. Push your code to a GitHub repository
-2. Go to **Settings > Pages**
-3. Select branch: `main` and folder: `/root`
-4. Your portfolio will be live at:
-
-   ```
-   https://saidulu76.github.io/Portfolio-Website/
-   ```
-
----
-
-## 📬 Contact
-
-👤 **Chittimalla Saidulu**
-🔗 [LinkedIn](https://www.linkedin.com/in/chittimalla-saidulu-b63b55308/) | [GitHub](https://github.com/Saidulu76) | [Portfolio](https://saidulu76.github.io/web-portfolio/)
-
----
-
-✨ Feel free to fork and customize this project to create your own portfolio!
+- LinkedIn: https://www.linkedin.com/in/chittimalla-saidulu-b63b55308/
+- GitHub: https://github.com/Saidulu76
+- Email: chittimallasaidulu3@gmail.com
 
